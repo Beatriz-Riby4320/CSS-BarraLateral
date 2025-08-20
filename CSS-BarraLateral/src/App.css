@@ -1,7 +1,5 @@
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  width: 100%;
   text-align: center;
 }
 
@@ -27,16 +25,60 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
 .card {
   padding: 2em;
 }
 
 .read-the-docs {
   color: #888;
+}
+
+/* Layout base */
+.layout {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+}
+
+/* Menu lateral */
+.sidebar {
+  background-color: #c4a5b6;
+  color: #353333;
+  padding: 1rem 0;
+  width: 200px;
+  position: fixed;
+  height: 100vh;
+  top: 0;
+  left: 0;
+}
+
+/* Conteúdo principal */
+.content {
+  margin-left: 200px;
+  padding: 2rem;
+  flex: 1;
+  overflow-y: auto;
+  
+}
+
+/* Responsivo para telas pequenas */
+@media (max-width: 600px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+
+  .content {
+    margin-left: 0;
+    margin-top: 60px; /* altura aproximada do menu */
+    padding: 1rem;
+  }
 }
